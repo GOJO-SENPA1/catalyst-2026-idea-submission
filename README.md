@@ -29,6 +29,8 @@ If you do not pass `ADMIN_PASSWORD`, the server generates a random password on f
 
 ### Deploying to Netlify
 
+**Live deployment:** https://catalyst-2026-ideas.netlify.app (site `catalyst-2026-ideas`, built from `GOJO-SENPA1/catalyst-2026-idea-submission` branch `main` via Netlify Functions v2 + Blobs).
+
 Netlify cannot run the long-lived Node/SQLite server. This repo includes a Netlify Functions v2 port:
 
 - `public/` is served statically by Netlify (with CSP and security headers from `netlify.toml`).
