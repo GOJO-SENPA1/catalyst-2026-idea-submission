@@ -229,6 +229,8 @@ function sendHtmlError(res, status, message) {
 }
 
 const MAX_BODY = 128 * 1024;
+// Idea submission closes after the Phase 1 window. Flip to true to reopen.
+const SUBMISSIONS_OPEN = false;
 function readJsonBody(req) {
   return new Promise((resolve, reject) => {
     const ct = String(req.headers['content-type'] || '').toLowerCase();
@@ -489,6 +491,7 @@ async function serveStatic(req, res, pathname) {
 
 // ---------- Route handlers ----------
 async function handleSubmit(req, res) {
+  if (!SUBMISSIONS_OPEN) return sendJson(res, 403, { error: 'Idea submissions are closed.' });
   if (!sameOriginRequest(req)) return sendJson(res, 403, { error: 'Cross-site request blocked.' });
   const ip = clientIp(req);
   // Generous per-IP limit: teams on the same venue WiFi share an IP.
@@ -677,7 +680,7 @@ const server = http.createServer(async (req, res) => {
     // API
     if (pathname === '/api/niches') {
       if (method !== 'GET') return sendJson(res, 405, { error: 'Method not allowed.' });
-      return sendJson(res, 200, { tracks: TRACKS, niches: NICHES });
+      return sendJson(res, 200, { tracks: TRACKS, niches: NICHES, submissionsOpen: SUBMISSIONS_OPEN });
     }
     if (pathname === '/api/submissions') {
       if (method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed.' });

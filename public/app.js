@@ -13,6 +13,7 @@
   const submitBtn = document.getElementById('submit-btn');
   const successBox = document.getElementById('success');
   const details = document.getElementById('success-details');
+  const closedNotice = document.getElementById('closed-notice');
 
   let niches = [];
 
@@ -42,6 +43,11 @@
       if (!res.ok) throw new Error('Request failed');
       const data = await res.json();
       niches = data.niches;
+      if (data.submissionsOpen === false) {
+        form.classList.add('hidden');
+        closedNotice.classList.remove('hidden');
+        return;
+      }
       nicheSelect.replaceChildren();
       addOption(nicheSelect, '', 'Choose a niche…');
 

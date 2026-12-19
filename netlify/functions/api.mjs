@@ -32,6 +32,8 @@ const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
 const COOKIE_NAME = 'catalyst_admin';
 const META_ADMIN_HASH = 'meta:admin_hash';
 const MAX_BODY = 128 * 1024;
+// Idea submission closes after the Phase 1 window. Flip to true to reopen.
+const SUBMISSIONS_OPEN = false;
 
 const TRACKS = {
   1: 'AI for Business and Industry',
@@ -381,6 +383,7 @@ function teamToPublic(t) {
 
 // ---------- Route handlers ----------
 async function handleSubmit(request) {
+  if (!SUBMISSIONS_OPEN) return sendJson(403, { error: 'Idea submissions are closed.' });
   if (!sameOriginRequest(request)) return sendJson(403, { error: 'Cross-site request blocked.' });
   const ip = clientIp(request);
   if (!rateLimit(`submit:${ip}`, 200, 10 * 60 * 1000)) {
@@ -561,7 +564,7 @@ export default async (request) => {
   try {
     if (pathname === '/api/niches') {
       if (method !== 'GET') return sendJson(405, { error: 'Method not allowed.' });
-      return sendJson(200, { tracks: TRACKS, niches: NICHES });
+      return sendJson(200, { tracks: TRACKS, niches: NICHES, submissionsOpen: SUBMISSIONS_OPEN });
     }
     if (pathname === '/api/submissions') {
       if (method !== 'POST') return sendJson(405, { error: 'Method not allowed.' });
