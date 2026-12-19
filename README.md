@@ -1,6 +1,6 @@
 # Catalyst 2026: Idea submission
 
-Participant-facing form: a team submits its **team name**, **2–4 members**, **one niche** from the Catalyst 2026 niche guide, and its **idea** (title plus a 20–2000 character description). Organisers see every submission in a password-protected **admin dashboard** with search, track/niche filters, CSV export and delete (to free a team name for a resubmission).
+Participant-facing form: a team submits its **team name**, **2–4 members**, **one niche** from the Catalyst 2026 niche guide, and its **idea** (title plus a 20–10000 character description). Organisers see every submission in a password-protected **admin dashboard** with search, track/niche filters, CSV export and delete (to free a team name for a resubmission).
 
 Zero npm dependencies for the self-hosted server. Needs only **Node.js 22.13+ or 24 LTS** (uses built-in `node:sqlite`, unflagged since 22.13, plus `node:crypto`, `node:http`). The Netlify deployment uses a Netlify Function plus Netlify Blobs (`@netlify/blobs`).
 
@@ -65,7 +65,7 @@ No passwords, IPs or emails are stored for participants. Submitted data is visib
 - **Auth**: admin password hashed with scrypt + random salt, verified with `timingSafeEqual`; random 256-bit session tokens stored only as SHA-256 hashes; 8-hour expiry; login rate-limited to 5 attempts per 15 minutes per IP.
 - **Session cookie**: `HttpOnly; SameSite=Strict; Path=/`, plus `Secure` when served over HTTPS.
 - **CSRF**: SameSite=Strict cookie, `Origin` / `Sec-Fetch-Site` checks on every state-changing request, and a per-session `X-CSRF-Token` header required for delete and logout.
-- **Input validation (server-side)**: whitelist of 13 niches, strict track/niche rules (AI Marketing requires a track), 2–4 unique members, 2–60 character names, idea title 3–100 characters, idea description 20–2000 characters with newlines allowed, rejects control/bidi/invisible characters, 32 KB body limit, JSON content-type required.
+- **Input validation (server-side)**: whitelist of 13 niches, strict track/niche rules (AI Marketing requires a track), 2–4 unique members, 2–60 character names, idea title 3–100 characters, idea description 20–10000 characters with newlines allowed, rejects control/bidi/invisible characters, 128 KB body limit, JSON content-type required.
 - **Uniqueness / duplicates**: normalised (NFKC, lowercase, collapsed whitespace) unique team name → duplicate submissions get 409; no double-submit race due to a create-only lock in the Netlify store (DB UNIQUE constraint in the SQLite server).
 - **Rate limiting**: 200 submissions / 10 min per IP (generous because venue WiFi NATs many teams onto one IP), 5 failed admin logins / 15 min per IP.
 - **Admin mutations**: delete requires a valid session AND CSRF token; deleting frees the team name so the team can resubmit.

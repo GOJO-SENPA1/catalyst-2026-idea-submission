@@ -228,7 +228,7 @@ function sendHtmlError(res, status, message) {
   res.end(body);
 }
 
-const MAX_BODY = 32 * 1024;
+const MAX_BODY = 128 * 1024;
 function readJsonBody(req) {
   return new Promise((resolve, reject) => {
     const ct = String(req.headers['content-type'] || '').toLowerCase();
@@ -370,7 +370,7 @@ function normKey(name) {
 // Multiline text (idea descriptions): allow newlines and tabs, reject other control
 // and bidi/invisible characters, collapse excessive blank space.
 const MULTILINE_CONTROL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u00AD\u200B-\u200F\u2028-\u202E\u2060-\u2069\uFEFF]/;
-function cleanMultiline(raw, { min = 20, max = 2000 } = {}) {
+function cleanMultiline(raw, { min = 20, max = 10000 } = {}) {
   if (typeof raw !== 'string') return null;
   const normalized = raw
     .normalize('NFC')
@@ -445,8 +445,8 @@ function validateSubmission(body) {
   const ideaTitle = cleanName(body.ideaTitle, { min: 3, max: 100 });
   if (!ideaTitle) errors.push('Idea title must be 3 to 100 characters.');
 
-  const ideaDescription = cleanMultiline(body.ideaDescription, { min: 20, max: 2000 });
-  if (!ideaDescription) errors.push('Idea description must be 20 to 2000 characters.');
+  const ideaDescription = cleanMultiline(body.ideaDescription, { min: 20, max: 10000 });
+  if (!ideaDescription) errors.push('Idea description must be 20 to 10000 characters.');
 
   if (errors.length) return { ok: false, errors };
   return { ok: true, value: { teamName, members, niche, track, ideaTitle, ideaDescription } };

@@ -142,7 +142,7 @@
     const ideaDescription = ideaDescInput.value.trim();
     const descLen = [...ideaDescription].length;
     if (descLen < 20) bad(ideaDescInput, 'Describe your idea in at least 20 characters.');
-    else if (descLen > 2000) bad(ideaDescInput, 'Keep the idea description to 2000 characters or fewer.');
+    else if (descLen > 10000) bad(ideaDescInput, 'Keep the idea description to 10000 characters or fewer.');
 
     if (firstBad) {
       showError(firstBad.msg);
