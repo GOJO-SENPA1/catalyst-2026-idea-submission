@@ -1,0 +1,16 @@
+{
+  "name": "catalyst-2026-idea-submission",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Catalyst 2026 idea submission. Participants submit team, niche and idea; organisers view in admin dashboard.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}

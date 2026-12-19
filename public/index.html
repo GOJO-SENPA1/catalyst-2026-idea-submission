@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalyst 2026: Submit your idea</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><span>Arniko Hack Club</span><span>Idea submission · Catalyst 2026</span></div>
+
+  <h1>Catalyst 2026<span>Submit your idea.</span></h1>
+  <p class="sub">AI for Business and Industry · AI Agents and Workflow Automation · AI for Education and Everyday Life · Sat 19 to Sun 20 Dec 2026 · Saptakoshi Party Palace, Biratnagar</p>
+
+  <div class="callout">
+    <p><span class="k">One idea per team</span> Type your team name, add your 2 to 4 members, pick your niche, and submit the idea you are building. You cannot edit it after submitting.</p>
+    <p><span class="k">Why it matters</span> Organisers review every submitted idea for the idea round and the final gate.</p>
+  </div>
+
+  <div class="section">
+    <div class="sec-label"><span class="sec-num">01</span><span class="sec-title">Your team</span></div>
+
+    <form id="niche-form" class="form-card" novalidate autocomplete="off">
+      <div class="field">
+        <label class="field-label" for="team-name">Team name</label>
+        <input id="team-name" name="teamName" type="text" maxlength="60" minlength="2" required autocapitalize="words" spellcheck="false" placeholder="e.g. Team Pokhara Coders">
+        <div class="hint">2 to 60 characters. Team names are unique, so the first team to submit a name keeps it.</div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Team members</span>
+        <div class="members">
+          <div><label class="member-label" for="member-1">Member 1</label>
+            <input id="member-1" type="text" maxlength="60" minlength="2" required autocomplete="off" placeholder="Full name"></div>
+          <div><label class="member-label" for="member-2">Member 2</label>
+            <input id="member-2" type="text" maxlength="60" minlength="2" required autocomplete="off" placeholder="Full name"></div>
+          <div><label class="member-label" for="member-3">Member 3 <span class="optional">(optional)</span></label>
+            <input id="member-3" type="text" maxlength="60" minlength="2" autocomplete="off" placeholder="Full name"></div>
+          <div><label class="member-label" for="member-4">Member 4 <span class="optional">(optional)</span></label>
+            <input id="member-4" type="text" maxlength="60" minlength="2" autocomplete="off" placeholder="Full name"></div>
+        </div>
+        <div class="hint">Teams are 2 to 4 people. No solo entries. Fill Member 3 before Member 4.</div>
+      </div>
+
+      <div class="sec-label"><span class="sec-num">02</span><span class="sec-title">Your niche</span></div>
+      <div class="field">
+        <label class="field-label" for="niche">Choose one niche</label>
+        <select id="niche" name="niche" required disabled>
+          <option value="">Loading niches…</option>
+        </select>
+        <div class="hint">Pick the one your team is building for. AI Marketing is open to any track.</div>
+      </div>
+      <div class="field hidden" id="track-wrap">
+        <label class="field-label" for="track">Which track are you building it under?</label>
+        <select id="track" name="track">
+          <option value="">Choose a track…</option>
+          <option value="1">1 · AI for Business and Industry</option>
+          <option value="2">2 · AI Agents and Workflow Automation</option>
+          <option value="3">3 · AI for Education and Everyday Life</option>
+        </select>
+      </div>
+
+      <div class="sec-label"><span class="sec-num">03</span><span class="sec-title">Your idea</span></div>
+      <div class="field">
+        <label class="field-label" for="idea-title">Idea title</label>
+        <input id="idea-title" name="ideaTitle" type="text" maxlength="100" minlength="3" required autocomplete="off" placeholder="e.g. Kirana Copilot">
+        <div class="hint">3 to 100 characters. Give your idea a short, memorable name.</div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="idea-description">Describe your idea</label>
+        <textarea id="idea-description" name="ideaDescription" rows="6" maxlength="2000" minlength="20" required spellcheck="true" placeholder="What problem does it solve, how does it work, and who is it for?"></textarea>
+        <div class="hint">20 to 2000 characters. Keep it clear and specific: the problem, your solution, and who uses it.</div>
+      </div>
+
+      <div id="form-error" class="error hidden" role="alert" aria-live="assertive"></div>
+
+      <button id="submit-btn" class="btn" type="submit" disabled>Submit my idea!</button>
+      <p class="note">No edits after you submit. Messed up? Ask an organiser to remove your entry, then submit again.</p>
+    </form>
+
+    <div id="success" class="success hidden" role="status" aria-live="polite">
+      <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2>Idea submitted! 🎉</h2>
+      <p class="note">Nice work. Your team's idea is saved. Screenshot this page or keep it open as proof.</p>
+      <dl id="success-details"></dl>
+      <p class="note">Wrong text? Ask an organiser to remove your entry, then submit again.</p>
+    </div>
+  </div>
+
+  <div class="ft"><span>Arniko Hack Club · arnikohackclub.com</span><span>+977 9714535284</span></div>
+</div>
+</body>
+</html>

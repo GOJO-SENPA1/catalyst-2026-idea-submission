@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Catalyst 2026: Idea admin</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/admin.js" defer></script>
+</head>
+<body>
+<div class="wrap wrap-wide">
+  <div class="head"><span>Arniko Hack Club</span><span>Idea submission · Admin</span></div>
+
+  <h1>Catalyst 2026<span>Idea admin.</span></h1>
+  <p class="sub">Team idea submissions. Organisers only. Do not share this screen or the password.</p>
+
+  <div id="login-view" class="section">
+    <div class="sec-label"><span class="sec-num">01</span><span class="sec-title">Sign in</span></div>
+    <form id="login-form" class="login-box" novalidate>
+      <div class="field">
+        <label class="field-label" for="password">Admin password</label>
+        <input id="password" name="password" type="password" maxlength="200" required autocomplete="current-password">
+      </div>
+      <div id="login-error" class="error hidden" role="alert" aria-live="assertive"></div>
+      <button id="login-btn" class="btn" type="submit">Sign in</button>
+    </form>
+  </div>
+
+  <div id="dash-view" class="section hidden">
+    <div class="sec-label"><span class="sec-num">01</span><span class="sec-title">Overview</span></div>
+    <div class="stats">
+      <div class="stat"><span class="big" id="stat-teams">0</span><span class="lbl">Ideas submitted</span></div>
+      <div class="stat"><span class="big" id="stat-members">0</span><span class="lbl">Members</span></div>
+      <div class="stat"><span class="big" id="stat-niches">0</span><span class="lbl">Niches chosen</span></div>
+      <div class="stat stat-mint"><span class="big" id="stat-ai-marketing">0</span><span class="lbl">AI Marketing picks</span></div>
+    </div>
+
+    <div class="sec-label spaced"><span class="sec-num">02</span><span class="sec-title">Submissions</span></div>
+    <div class="toolbar">
+      <div class="f">
+        <label class="field-label" for="search">Search</label>
+        <input id="search" type="text" maxlength="100" placeholder="Team, member, idea or niche…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="f">
+        <label class="field-label" for="filter-track">Track</label>
+        <select id="filter-track">
+          <option value="">All tracks</option>
+          <option value="1">1 · Business and Industry</option>
+          <option value="2">2 · Agents and Workflow Automation</option>
+          <option value="3">3 · Education and Everyday Life</option>
+        </select>
+      </div>
+      <div class="f">
+        <label class="field-label" for="filter-niche">Niche</label>
+        <select id="filter-niche"><option value="">All niches</option></select>
+      </div>
+      <button id="refresh-btn" class="btn btn-ghost btn-sm" type="button">Refresh</button>
+      <button id="export-btn" class="btn btn-sm" type="button">Export CSV</button>
+      <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Sign out</button>
+    </div>
+
+    <div id="dash-error" class="error hidden" role="alert" aria-live="assertive"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Members</th>
+            <th>Track</th>
+            <th>Niche</th>
+            <th>Idea</th>
+            <th>Submitted</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div id="empty" class="empty hidden">No submissions match.</div>
+    <p class="note">Times shown in your local timezone. Delete only to let a team fix a mistake. The team name frees up for resubmission.</p>
+  </div>
+
+  <div class="ft"><span>Arniko Hack Club · arnikohackclub.com</span><span>+977 9714535284</span></div>
+</div>
+</body>
+</html>
