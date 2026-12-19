@@ -21,12 +21,11 @@ import { getStore } from '@netlify/blobs';
 export const config = { path: '/api/*' };
 
 const STORE_NAME = 'catalyst-ideas';
-let storeSingleton = null;
+// Do not cache the store client at module scope: Netlify injects a short-lived
+// Blobs context token per invocation, and a warm instance reused a stale,
+// expired token. Construct it fresh for each request.
 function store() {
-  if (!storeSingleton) {
-    storeSingleton = getStore({ name: STORE_NAME, consistency: 'strong' });
-  }
-  return storeSingleton;
+  return getStore({ name: STORE_NAME, consistency: 'strong' });
 }
 
 const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
