@@ -517,6 +517,46 @@ async function handleDeleteSubmission(request, idRaw) {
   return sendJson(200, { ok: true });
 }
 
+// Temporary admin restore endpoint: re-inserts backed-up team records verbatim.
+async function handleRestore(request) {
+  if (!sameOriginRequest(request)) return sendJson(403, { error: 'Cross-site request blocked.' });
+  const session = await getSession(request);
+  if (!session) return sendJson(401, { error: 'Login required.' });
+  const headerCsrf = request.headers.get('x-csrf-token');
+  if (!safeEq(headerCsrf, session.csrf)) {
+    return sendJson(403, { error: 'Invalid session token.' });
+  }
+  const body = await readJsonBody(request);
+  const list = Array.isArray(body && body.teams) ? body.teams : null;
+  if (!list) return sendJson(400, { error: 'teams array required.' });
+  const restored = [];
+  const skipped = [];
+  for (const t of list) {
+    if (!t || typeof t !== 'object') continue;
+    const id = String(t.id || '');
+    if (!/^[1-9][0-9]{0,9}$/.test(id)) { skipped.push(id); continue; }
+    const teamName = String(t.teamName || '').normalize('NFC').trim();
+    const norm = normKey(teamName);
+    const record = {
+      id,
+      teamName,
+      teamNameNorm: norm,
+      members: Array.isArray(t.members) ? t.members.map(String) : [],
+      niche: String(t.niche || ''),
+      track: t.track ?? null,
+      ideaTitle: String(t.ideaTitle || ''),
+      ideaDescription: String(t.ideaDescription || ''),
+      createdAt: String(t.createdAt || new Date().toISOString()),
+    };
+    await store().setJSON(`team:${id}`, record);
+    try {
+      await store().setJSON(`name:${sha256Hex(norm)}`, { id }, { onlyIfNew: true });
+    } catch { /* ignore lock collision */ }
+    restored.push(id);
+  }
+  return sendJson(200, { ok: true, restored: restored.length, skipped });
+}
+
 async function handleExportCsv(request) {
   const session = await getSession(request);
   if (!session) return sendJson(401, { error: 'Login required.' });
@@ -587,6 +627,10 @@ export default async (request) => {
     if (delMatch) {
       if (method !== 'DELETE') return sendJson(405, { error: 'Method not allowed.' });
       return await handleDeleteSubmission(request, delMatch[1]);
+    }
+    if (pathname === '/api/admin/restore') {
+      if (method !== 'POST') return sendJson(405, { error: 'Method not allowed.' });
+      return await handleRestore(request);
     }
     if (pathname === '/api/admin/export.csv') {
       if (method !== 'GET') return sendJson(405, { error: 'Method not allowed.' });
