@@ -89,6 +89,8 @@ summary { cursor: pointer; font-weight: 700; font-size: 14px; }
 .empty { text-align: center; padding: 30px; font-weight: 700; }
 .ft { margin-top: 44px; border-top: 2.5px solid var(--ink); padding-top: 10px; font-size: 13px; color: #55556a; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .hidden { display: none !important; }
+.lbl-inline { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
+.unit { font-size: 12px; }
 @media (max-width: 760px) {
   .stats { grid-template-columns: 1fr 1fr; }
   .card-top { flex-wrap: wrap; }
@@ -101,6 +103,3 @@ summary { cursor: pointer; font-weight: 700; font-size: 14px; }
   .card { box-shadow: none; break-inside: avoid; }
   .box, .stat { box-shadow: none; }
 }
-
-.lbl-inline { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
-.unit { font-size: 12px; }

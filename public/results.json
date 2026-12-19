@@ -2,10 +2,11 @@
  "event": "Catalyst 2026",
  "gate": "Phase 1: Idea validation",
  "member_budget": 120,
- "selected_teams": 35,
- "selected_members": 120,
- "eliminated": 26,
+ "selected_teams": 36,
+ "selected_members": 123,
+ "eliminated": 25,
  "disqualified": 1,
+ "selection_note": "120-member budget reached at rank 35; rank 36 (Delta, 3 members) added by organiser decision",
  "teams": [
   {
    "rank": 1,
@@ -864,7 +865,7 @@
   },
   {
    "rank": 36,
-   "status": "ELIMINATED",
+   "status": "SELECTED",
    "team": "Delta",
    "team_id": "8949172005",
    "idea_title": "EkTap",
@@ -882,8 +883,8 @@
    "niche_match": 8.5,
    "better_than_others": 6.5,
    "weighted_total": "78",
-   "why": "EkTap targets a real daily transit fare pain, but the concept contains no AI component and needs hardware, driver adoption and a clearing model; 6.5 on better-than-others.",
-   "watch_out": "",
+   "why": "EkTap targets a daily pain most software ideas ignore: bus fares in Nepal are argued at the door, student discounts are inconsistent, and private operators run mixed fleets. The proposal puts a reader (conductor's phone or a dedicated device) at the point of payment that calculates the fare from distance travelled, applies student discounts automatically, brings transparent pricing to bus rentals (thekka), stores encrypted data locally so it works through power cuts and weak signal, and positions itself as a neutral clearinghouse for government, organisation and private operators. Strong real-world relevance (8.5) and a clean 3C daily-life fit (8.5).",
+   "watch_out": "No AI component is described — EkTap is a rules-based fare, payment and clearing system, which is why Better than others is 6.5. Reader hardware and operator adoption are also outside a 24-hour demo. Added as rank 36 by organiser decision after the 120-member budget closed at rank 35.",
    "idea_description": "Today, using public transportation in Nepal is a daily challenge where passengers constantly have to bargain, argue for fair pricing and ask for their student discounts because the system is unpredictable and hard to navigate and foreigners often prefer taking taxis over public buses that adds to congested roads and pollution.\n\nEkTap solves this using a reader (either a conductor's phone or a dedicated device) that automatically calculates the fare based on the distance travelled. It also addresses the common thekka system for bus drivers and fair pricing to bus rentals bringing transparent and fair pricing to bus rentals too. Unlike in many foreign countries, public transportation in Nepal is run by a mix of the government, organizations and small private owners. EkTap is built to work for all as neutral payment clearinghouse giving everyone an equal opportunity to get onboard. To handle real conditions on the ground, the reader stores encrypted data locally allowing it to keep working offline even during power outages or poor cellular connectivity."
   },
   {
